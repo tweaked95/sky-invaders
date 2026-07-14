@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sky Invaders</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="hud">
+    <div class="hud-row">
+      <div class="stat">
+        <span class="label">SCORE</span>
+        <span id="score">0</span>
+      </div>
+      <div class="stat">
+        <span class="label">WAVE</span>
+        <span id="wave">1</span>
+      </div>
+      <div class="stat">
+        <span class="label">SPEED</span>
+        <span id="speed">22</span>
+      </div>
+      <div class="stat hp-stat">
+        <span class="label">HP</span>
+        <div class="hp-bar"><div id="hp-fill"></div></div>
+      </div>
+    </div>
+    <div id="buffs" class="buffs"></div>
+  </div>
+
+  <div id="vignette" aria-hidden="true"></div>
+
+  <div id="overlay" class="overlay">
+    <div class="panel">
+      <p class="eyebrow">WEBGL · SPACE ARCADE</p>
+      <h1 id="overlay-title">SKY INVADERS</h1>
+      <div id="final-score" class="final-score hidden" aria-live="polite">
+        <span class="final-score-label">FINAL SCORE</span>
+        <span id="final-score-value" class="final-score-value">0</span>
+        <span id="final-score-wave" class="final-score-wave"></span>
+      </div>
+      <p id="overlay-msg">Fly the sky roads. Blast the invaders. Grab the drops.</p>
+      <ul id="controls-list" class="controls">
+        <li><kbd>A</kbd>/<kbd>D</kbd> or arrows — strafe</li>
+        <li><kbd>W</kbd> / <kbd>Space</kbd> — jump</li>
+        <li><kbd>J</kbd> / click / <kbd>Ctrl</kbd> — fire</li>
+        <li><kbd>P</kbd> / <kbd>Esc</kbd> — pause</li>
+      </ul>
+      <button id="start-btn" type="button">START</button>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

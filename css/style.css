@@ -1,0 +1,308 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Share+Tech+Mono&display=swap');
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #03060e;
+  color: #c8f7f0;
+  font-family: 'Share Tech Mono', monospace;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, transparent 42%, rgba(0, 0, 0, 0.45) 100%);
+}
+
+#hud {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 10;
+  padding: 18px 22px;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(3, 8, 18, 0.78) 0%, transparent 100%);
+}
+
+.hud-row {
+  display: flex;
+  gap: 26px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 68px;
+}
+
+.stat .label {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: #5ecfc0;
+  opacity: 0.9;
+}
+
+.stat span:not(.label) {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #e8fff9;
+  text-shadow: 0 0 12px rgba(94, 207, 192, 0.25);
+}
+
+#speed.hot {
+  color: #ffd789;
+  text-shadow: 0 0 14px rgba(255, 180, 80, 0.35);
+}
+
+.hp-stat {
+  flex: 1;
+  max-width: 240px;
+}
+
+.hp-bar {
+  height: 12px;
+  margin-top: 4px;
+  border: 1px solid #3a8f86;
+  background: rgba(8, 24, 32, 0.85);
+  overflow: hidden;
+  box-shadow: 0 0 12px rgba(40, 160, 140, 0.15) inset;
+}
+
+#hp-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #1a9b7a, #5dffc8);
+  transition: width 0.15s ease, background 0.15s ease;
+}
+
+#hp-fill.low {
+  background: linear-gradient(90deg, #a63a1a, #ff8a4a);
+}
+
+.buffs {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+  min-height: 22px;
+}
+
+.buff {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  border: 1px solid #c99a3a;
+  color: #ffd789;
+  background: rgba(40, 24, 4, 0.7);
+  box-shadow: 0 0 10px rgba(200, 140, 40, 0.12);
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  background:
+    radial-gradient(ellipse at 50% 28%, rgba(24, 70, 78, 0.5), transparent 55%),
+    rgba(2, 4, 10, 0.86);
+  backdrop-filter: blur(4px);
+}
+
+.overlay #start-btn {
+  position: relative;
+  z-index: 1;
+  cursor: pointer;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.panel {
+  text-align: center;
+  max-width: 460px;
+  padding: 40px 44px;
+  border: 1px solid rgba(70, 180, 165, 0.45);
+  background:
+    linear-gradient(165deg, rgba(8, 28, 36, 0.96), rgba(4, 10, 18, 0.98));
+  box-shadow:
+    0 0 0 1px rgba(94, 207, 192, 0.1) inset,
+    0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.eyebrow {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  color: #c99a3a;
+  margin-bottom: 10px !important;
+}
+
+.panel h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(30px, 5.5vw, 44px);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #7ff5e4;
+  margin-bottom: 14px;
+  text-shadow: 0 0 28px rgba(94, 207, 192, 0.4);
+}
+
+.final-score {
+  margin: 6px 0 20px;
+  padding: 18px 22px 16px;
+  border: 1px solid rgba(201, 154, 58, 0.55);
+  background:
+    linear-gradient(180deg, rgba(60, 40, 10, 0.55), rgba(12, 8, 4, 0.75));
+  box-shadow:
+    0 0 0 1px rgba(255, 215, 137, 0.08) inset,
+    0 0 36px rgba(200, 150, 50, 0.18);
+}
+
+.final-score.hidden {
+  display: none;
+}
+
+.final-score-label {
+  display: block;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.32em;
+  color: #c99a3a;
+  margin-bottom: 8px;
+}
+
+.final-score-value {
+  display: block;
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(42px, 9vw, 64px);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  color: #ffd789;
+  text-shadow:
+    0 0 24px rgba(255, 200, 80, 0.45),
+    0 2px 0 rgba(0, 0, 0, 0.45);
+}
+
+.final-score-wave {
+  display: block;
+  margin-top: 10px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: #9ec9c2;
+}
+
+.final-score-wave:empty {
+  display: none;
+}
+
+.panel p {
+  color: #9ec9c2;
+  line-height: 1.55;
+  margin-bottom: 22px;
+  font-size: 14px;
+}
+
+.controls.hidden {
+  display: none;
+}
+
+.controls {
+  list-style: none;
+  text-align: left;
+  margin: 0 auto 28px;
+  max-width: 290px;
+  color: #b7d8d2;
+  font-size: 13px;
+  line-height: 1.85;
+  padding: 14px 16px;
+  border: 1px solid rgba(58, 143, 134, 0.35);
+  background: rgba(6, 18, 24, 0.55);
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.4em;
+  padding: 2px 7px;
+  border: 1px solid #3a8f86;
+  background: rgba(20, 40, 48, 0.95);
+  color: #7ff5e4;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px;
+  text-align: center;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+}
+
+#start-btn {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.22em;
+  padding: 14px 40px;
+  border: 1px solid #c99a3a;
+  background: linear-gradient(180deg, #4a3414, #1c1208);
+  color: #ffd789;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease, color 0.12s ease, box-shadow 0.12s ease;
+  box-shadow: 0 0 20px rgba(200, 150, 50, 0.15);
+}
+
+#start-btn:hover {
+  transform: translateY(-2px);
+  border-color: #ffd789;
+  color: #fff3d0;
+  box-shadow: 0 0 28px rgba(200, 150, 50, 0.28);
+}
+
+#start-btn:active {
+  transform: translateY(0);
+}
+
+body.hit-flash::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+  background: rgba(255, 70, 40, 0.25);
+  animation: flash 0.18s ease-out forwards;
+}
+
+@keyframes flash {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@media (max-width: 560px) {
+  #hud { padding: 12px 14px; }
+  .stat span:not(.label) { font-size: 18px; }
+  .panel { margin: 16px; padding: 28px 22px; }
+}
